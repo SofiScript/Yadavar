@@ -1,0 +1,30 @@
+{
+  "name": "یادآور — دستیار یادآوری روزانه",
+  "short_name": "یادآور",
+  "description": "دستیار سادهٔ یادآوری‌های روزانه با فارسی، تقویم شمسی و تکرار هوشمند. کاملاً آفلاین.",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./?source=pwa",
+  "scope": "./",
+  "id": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F8F4EC",
+  "theme_color": "#0F5B57",
+  "categories": ["productivity", "utilities"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "shortcuts": [
+    {
+      "name": "یادآور جدید",
+      "short_name": "یادآور جدید",
+      "description": "ثبت سریع یادآور",
+      "url": "./?action=new",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}

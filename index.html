@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>یادآور</title>
+  <meta name="description" content="یادآور — دستیار سادهٔ یادآوری‌های روزانه با فارسی، تقویم شمسی و تکرار هوشمند. کاملاً آفلاین.">
+  <meta name="theme-color" content="#F8F4EC" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111C19" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="یادآور">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="icons/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+  <link rel="apple-touch-startup-image" href="icons/splash-1170x2532.png" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3)">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <div class="scene" aria-hidden="true"></div>
+
+  <div class="app" id="app">
+    <header class="app-header" id="app-header"></header>
+    <main id="view" class="view" tabindex="-1"></main>
+  </div>
+
+  <nav class="tabbar glass" id="tabbar" aria-label="بخش‌های برنامه">
+    <button type="button" class="tab" data-tab="home" aria-label="یادآورها">
+      <span class="tab-icon" data-icon="bell"></span><span class="tab-label">یادآورها</span>
+    </button>
+    <button type="button" class="tab" data-tab="calendar" aria-label="تقویم شمسی">
+      <span class="tab-icon" data-icon="calendar"></span><span class="tab-label">تقویم</span>
+    </button>
+    <button type="button" class="tab" data-tab="history" aria-label="تاریخچه">
+      <span class="tab-icon" data-icon="history"></span><span class="tab-label">تاریخچه</span>
+    </button>
+    <button type="button" class="tab" data-tab="settings" aria-label="تنظیمات">
+      <span class="tab-icon" data-icon="settings"></span><span class="tab-label">تنظیمات</span>
+    </button>
+  </nav>
+
+  <div id="modal-root"></div>
+  <div id="toast-region" class="toast-region" role="status" aria-live="polite"></div>
+  <input type="file" id="import-file" accept="application/json,.json" hidden>
+  <input type="file" id="import-ics-file" accept="text/calendar,.ics" hidden>
+
+  <noscript>
+    <p class="noscript">برای استفاده از یادآور، جاوااسکریپت مرورگر را روشن کن.</p>
+  </noscript>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
