@@ -14,15 +14,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
-      - name: Install unzip
-        run: sudo apt-get update && sudo apt-get install -y unzip
+        with:
+          fetch-depth: 0  # ✅ دریافت کامل تاریخچه برای جلوگیری از خطا
 
       - name: Extract ZIP to temp folder
         run: |
-          echo "Files in root:"
-          ls -la
-          ZIP_FILE=$(find . -maxdepth 1 -iname '*.zip' | head -n 1)
+          ZIP_FILE=$(find . -maxdepth 1 -name '*.zip' | head -n 1)
           if [ -z "$ZIP_FILE" ]; then
             echo "❌ No ZIP file found!"
             exit 1
@@ -30,18 +27,6 @@ jobs:
           echo "Unzipping $ZIP_FILE ..."
           mkdir -p /tmp/extract
           unzip -o "$ZIP_FILE" -d /tmp/extract
-          echo "Extracted contents:"
-          ls -la /tmp/extract
-
-      - name: Flatten single top folder (if any)
-        run: |
-          COUNT=$(ls -A /tmp/extract | wc -l)
-          FIRST=$(ls -A /tmp/extract | head -n 1)
-          if [ "$COUNT" -eq 1 ] && [ -d "/tmp/extract/$FIRST" ]; then
-            echo "Flattening folder: $FIRST"
-            mv /tmp/extract/$FIRST/* /tmp/extract/ 2>/dev/null || true
-            rm -rf "/tmp/extract/$FIRST"
-          fi
 
       - name: Clean old repo files (keep .git and .github)
         run: find . -mindepth 1 -maxdepth 1 ! -name '.git' ! -name '.github' -exec rm -rf {} +
@@ -49,10 +34,12 @@ jobs:
       - name: Copy extracted files to repo root
         run: cp -r /tmp/extract/. .
 
-      - name: Commit and push
+      - name: Commit and push (with rebase)
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "Update PWA from ZIP" || echo "No changes to commit"
-          git push
+          git commit -m "Update PWA from ZIP" || echo "No changes"
+          # ✅ قبل از push، تاریخچه را همگام‌سازی کن
+          git pull --rebase origin main
+          git push origin main
