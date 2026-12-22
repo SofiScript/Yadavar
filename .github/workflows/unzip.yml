@@ -15,13 +15,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0  # ✅ دریافت کامل تاریخچه برای جلوگیری از خطا
+          fetch-depth: 0  # دریافت کامل تاریخچه برای rebase
 
       - name: Extract ZIP to temp folder
         run: |
           ZIP_FILE=$(find . -maxdepth 1 -name '*.zip' | head -n 1)
           if [ -z "$ZIP_FILE" ]; then
-            echo "❌ No ZIP file found!"
+            echo "No ZIP file found!"
             exit 1
           fi
           echo "Unzipping $ZIP_FILE ..."
@@ -39,7 +39,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "Update PWA from ZIP" || echo "No changes"
-          # ✅ قبل از push، تاریخچه را همگام‌سازی کن
+          git commit -m "Update PWA from ZIP" || echo "No changes to commit"
+          # ✅ همگام‌سازی تاریخچه با ریموت قبل از push
           git pull --rebase origin main
           git push origin main
