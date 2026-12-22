@@ -8,7 +8,6 @@ on:
 
 permissions:
   contents: write
-  workflows: write
 
 jobs:
   extract:
@@ -44,6 +43,9 @@ jobs:
         run: cp -r /tmp/extract/. .
 
       - name: Commit and push safely
+  uses: actions/checkout@v4
+  with:
+    token: ${{ secrets.PAT_TOKEN }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
