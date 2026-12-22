@@ -459,6 +459,7 @@ textarea.input { min-height: 96px; resize: vertical; line-height: 1.7; }
   -webkit-backdrop-filter: blur(22px) saturate(1.35); backdrop-filter: blur(22px) saturate(1.35);
   animation: voiceBackdropIn 300ms ease-out both;
 }
+.voice-only-mode .app, .voice-only-mode #tabbar { visibility: hidden; pointer-events: none; }
 .voice-panel {
   position: relative; z-index: 2; width: min(100%, 410px); max-height: min(82dvh, 720px); overflow-y: auto;
   display: flex; flex-direction: column; align-items: center; text-align: center; gap: .65rem;

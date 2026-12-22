@@ -1,5 +1,5 @@
 /* یادآور PWA — سرویس‌ورکر: کش آفلاین، اعلان‌های سروری (Web Push) و کلیک روی اعلان */
-const VERSION = 'yadam-v1.1.1';
+const VERSION = 'yadam-v1.1.2';
 const CACHE = `${VERSION}-shell`;
 const PRECACHE = [
   './',

@@ -4,7 +4,7 @@
   "description": "دستیار سادهٔ یادآوری‌های روزانه با فارسی، تقویم شمسی و تکرار هوشمند. کاملاً آفلاین.",
   "lang": "fa",
   "dir": "rtl",
-  "start_url": "./?source=pwa",
+  "start_url": "./?action=new&voice=1",
   "scope": "./",
   "id": "./",
   "display": "standalone",
