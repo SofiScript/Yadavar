@@ -1576,9 +1576,6 @@ function voicePanelHtml() {
           ${supported ? `<button type="button" class="voice-main-action ${ui.listening ? 'active' : ''}" data-action="voice-toggle">
             <span class="voice-action-icon">${icon(ui.listening ? 'pause' : 'mic', 19)}</span>${ui.listening ? 'توقف شنیدن' : 'شروع شنیدن'}
           </button>` : ''}
-          <button type="button" class="voice-main-action voice-save-action" data-action="voice-save" ${transcript ? '' : 'hidden'}>
-            <span class="voice-action-icon">${icon('check', 19)}</span>ثبت یادآور
-          </button>
           <button type="button" class="voice-secondary-action" data-action="voice-close">بازگشت به یادآور</button>
         </div>
         <div class="voice-safe-note">${supported ? 'برای بهترین نتیجه، دسترسی میکروفن را مجاز کن' : 'ورودی متنی همیشه در دسترس است'}</div>
@@ -1624,19 +1621,17 @@ function updateVoicePanel() {
     action.innerHTML = `<span class="voice-action-icon">${icon(ui.listening ? 'pause' : 'mic', 19)}</span>${ui.listening ? 'توقف شنیدن' : 'شروع شنیدن'}`;
     hydrateIcons(action);
   }
-  const saveAction = overlay.querySelector('[data-action="voice-save"]');
-  if (saveAction) saveAction.hidden = !text;
 }
 
-function openVoicePanel() {
+function openVoicePanel({ autoStart = true } = {}) {
   if (ui.voicePanelOpen) return;
   ui.voicePanelOpen = true;
   ui.speechError = '';
   ui.draftError = '';
   renderVoicePanel();
-  if (SpeechRecognitionCtor) toggleVoice();
+  if (SpeechRecognitionCtor && autoStart) toggleVoice();
   else {
-    ui.speechError = 'تشخیص گفتار در این مرورگر پشتیبانی نمی‌شود.';
+    if (!SpeechRecognitionCtor) ui.speechError = 'تشخیص گفتار در این مرورگر پشتیبانی نمی‌شود.';
     updateVoicePanel();
     updateDraftUI();
   }
@@ -1657,15 +1652,6 @@ function closeVoicePanel() {
   updateMicUI();
 }
 
-function saveFromVoicePanel() {
-  if (ui.listening) stopVoice();
-  parseDraft();
-  saveDraft();
-  // saveDraft فرم را فقط در حالت موفقیت پاک می‌کند؛ در حالت خطا popup باز بماند
-  // تا کاربر تاریخ/ساعت را اصلاح کند یا به فرم اصلی برگردد.
-  if (!ui.draft.text.trim()) closeVoicePanel();
-}
-
 function switchTab(tab) {
   if (!['home', 'calendar', 'history', 'settings'].includes(tab)) return;
   if (ui.voicePanelOpen) closeVoicePanel();
@@ -1682,6 +1668,7 @@ function switchTab(tab) {
 
 // ---------- گفتار ----------
 const SpeechRecognitionCtor = window.SpeechRecognition || window.webkitSpeechRecognition;
+const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 let recognizer = null;
 let speechBaseText = '';
 
@@ -1845,7 +1832,6 @@ function handleClick(event) {
   switch (action) {
     case 'mic': openVoicePanel(); break;
     case 'voice-toggle': toggleVoice(); break;
-    case 'voice-save': saveFromVoicePanel(); break;
     case 'voice-close': closeVoicePanel(); break;
     case 'voice-backdrop': if (event.target === el) closeVoicePanel(); break;
     case 'save-draft': saveDraft(); break;
@@ -2219,15 +2205,13 @@ function init() {
   // میان‌بر افزودن یادآور از منوی برنامه (manifest shortcuts) و دکمه‌های اعلان
   try {
     const params = new URLSearchParams(location.search);
-    // اجرای عادی PWA همیشه از صفحهٔ ثبت یادآور شروع شود؛ تب تنظیمات نباید از
-    // اجرای قبلی یا بازگشت مرورگر به‌عنوان صفحهٔ شروع باقی بماند.
-    ui.tab = 'home';
     if (params.get('action') === 'new') {
       ui.tab = 'home';
       setTimeout(() => { const ta = $('#command-input'); if (ta) ta.focus(); }, 250);
     }
     if (params.get('voice') === '1') {
-      setTimeout(() => openVoicePanel(), 350);
+      ui.tab = 'home';
+      setTimeout(() => openVoicePanel({ autoStart: !isIOS }), 350);
     }
     const action = params.get('done') === '1' ? 'done' : (params.get('snooze') ? 'snooze' : '');
     if (action) {
