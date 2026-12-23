@@ -2213,6 +2213,10 @@ function init() {
       ui.tab = 'home';
       setTimeout(() => openVoicePanel({ autoStart: !isIOS }), 350);
     }
+    if (!params.toString()) {
+      ui.tab = 'home';
+      setTimeout(() => openVoicePanel({ autoStart: !isIOS }), 350);
+    }
     const action = params.get('done') === '1' ? 'done' : (params.get('snooze') ? 'snooze' : '');
     if (action) {
       const tag = params.get('tag') || '';
